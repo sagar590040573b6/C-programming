@@ -1,0 +1,6 @@
+DATA CLEANING REPORT
+Original Records: 6
+Duplicate Records: 0
+Invalid Records: 2
+Corrected Records: 0
+Final Records: 4
