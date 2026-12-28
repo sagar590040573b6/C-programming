@@ -1,5 +1,2 @@
-I am a beginner and this is my github repository .
-I am leaning c programming in my semester 1 
-author - sagar pratap singh 
-from - upes derhadun
-learning c programming
+Author - sagar pratap singh || i am a beginner learning the c programming || 
+this is my first github repository || this the starting of my coding journey ||
