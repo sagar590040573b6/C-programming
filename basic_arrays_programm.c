@@ -1,152 +1,181 @@
-#include <stdio.h>
 
-int main()
-{
-    int a[100], n, i, choice;
-    int pos, element, found;
-    int min, max, sum;
+#include<stdio.h>
+#include<stdio.h>
 
-    printf("Enter number of elements: ");
+// Function declarations
+void display(int n, int arr[n]);
+void search(int n, int arr[n]);
+void max_min(int n, int arr[n]);
+int insert(int n, int arr[n]);
+int delete(int n, int arr[n]);
+
+int main() {
+
+    // Taking size of the array from user
+    int n;
+    printf("enter number of elements in array: ");
     scanf("%d", &n);
 
-    printf("Enter array elements:\n");
+    // Creating array and taking its elements
+    int arr[n];
+    printf("enter elements in array: ");
 
-    for(i = 0; i < n; i++)
-    {
-        scanf("%d", &a[i]);
+    for(int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
     }
 
-    do
-    {
-        printf("\n\n1. Display Array");
-        printf("\n2. Insert Element");
-        printf("\n3. Delete Element");
-        printf("\n4. Search Element");
-        printf("\n5. Exit");
-        printf("\n6. Minimum, Maximum and Sum");
+    int choice;
 
-        printf("\nEnter your choice: ");
+    // Menu-driven loop continues until user selects exit
+    do {
+        
+        printf("--------------------------\n");
+        printf("1. view array elements\n ");
+        printf("2. search an element\n");
+        printf("3. find largest and smallest element in the array\n");
+        printf("4. insert an element int the array\n");
+        printf("5. delete an element\n");
+        printf("6. exit\n--------------\n");
+
+        printf("enter choice :\n");
         scanf("%d", &choice);
 
-        switch(choice)
-        {
-            case 1:
-                printf("Array elements:\n");
+        // Calling function according to user's choice
+        switch(choice) {
 
-                for(i = 0; i < n; i++)
-                {
-                    printf("%d\t", a[i]);
-                }
+            case 1 : 
+                display(n, arr);
                 break;
 
-            case 2:
-                printf("Enter position: ");
-                scanf("%d", &pos);
-
-                printf("Enter element: ");
-                scanf("%d", &element);
-
-                if(pos >= 1 && pos <= n + 1 && n < 100)
-                {
-                    for(i = n; i >= pos; i--)
-                    {
-                        a[i] = a[i - 1];
-                    }
-
-                    a[pos - 1] = element;
-                    n++;
-
-                    printf("Element inserted.");
-                }
-                else
-                {
-                    printf("Invalid position or array is full.");
-                }
+            case 2 : 
+                search(n, arr);
                 break;
 
-            case 3:
-                printf("Enter position to delete: ");
-                scanf("%d", &pos);
-
-                if(pos >= 1 && pos <= n)
-                {
-                    for(i = pos - 1; i < n - 1; i++)
-                    {
-                        a[i] = a[i + 1];
-                    }
-
-                    n--;
-
-                    printf("Element deleted.");
-                }
-                else
-                {
-                    printf("Invalid position.");
-                }
+            case 3 : 
+                max_min(n, arr);
                 break;
 
-            case 4:
-                printf("Enter element to search: ");
-                scanf("%d", &element);
-
-                found = 0;
-
-                for(i = 0; i < n; i++)
-                {
-                    if(a[i] == element)
-                    {
-                        printf("Element found at position %d", i + 1);
-                        found = 1;
-                        break;
-                    }
-                }
-
-                if(found == 0)
-                {
-                    printf("Element not found.");
-                }
+            case 4 : 
+                n = insert(n, arr);
                 break;
 
-            case 5:
-                printf("Program exited.");
+            case 5 : 
+                n = delete(n, arr);
                 break;
 
-            case 6:
-                if(n == 0)
-                {
-                    printf("Array is empty.");
-                    break;
-                }
-
-                min = a[0];
-                max = a[0];
-                sum = 0;
-
-                for(i = 0; i < n; i++)
-                {
-                    if(a[i] < min)
-                    {
-                        min = a[i];
-                    }
-
-                    if(a[i] > max)
-                    {
-                        max = a[i];
-                    }
-
-                    sum = sum + a[i];
-                }
-
-                printf("Minimum element: %d", min);
-                printf("\nMaximum element: %d", max);
-                printf("\nSum of array elements: %d", sum);
+            case 6 : 
+                printf("thank you >>>>");
                 break;
+        } 
 
-            default:
-                printf("Invalid choice.");
-        }
-
-    } while(choice != 5);
+    } while(choice != 6);
 
     return 0;
+}
+
+
+// Function definition for displaying array elements
+void display(int n, int arr[n]) 
+{
+    printf("array elements are \n");
+
+    for(int i = 0; i < n; i++) {
+        printf("array[%d] = %d\n", i , arr[i]);
+    }
+}
+
+
+// Function definition for searching an element
+void search(int n, int arr[n]) {
+
+    int search;
+
+    printf("enter element you want to search");
+    scanf("%d", &search);
+
+    // Count stores how many times the element occurs
+    int count = 0;
+
+    for(int i = 0; i < n; i++) {
+
+        if(search == arr[i]) {
+            printf("found at %d position\n", i+1);
+            count++;
+        }
+    }
+
+    printf("found %d times \n", count);
+}
+
+
+// Function definition for finding maximum and minimum element
+void max_min(int n, int arr[]) {
+
+    // Initially first element is considered as max and min
+    int max = arr[0];
+    int min = arr[0];
+
+    for(int i = 0; i < n; i++) {
+
+        if(max < arr[i]) {
+            max = arr[i];
+        }
+
+        if(min > arr[i]) {
+            min = arr[i];
+        }
+    }
+
+    printf("max = %d\n min = %d\n", max, min);
+}
+
+
+// Function definition for inserting an element
+int insert(int n , int arr[n]) {
+
+    // Displaying array before insertion
+    display(n, arr);
+
+    int pos;
+    int value;
+
+    printf("enter value or element you want to enter \n");
+    scanf("%d", &value);
+
+    printf("enter position where you want to delete element \n");
+    scanf("%d", &pos); 
+    
+    // Shifting elements towards right to create space
+    for(int i = n ; i >= pos - 1; i--) {
+        arr[i] = arr[i - 1];
+    }
+
+    // Inserting new value at the required position
+    arr[pos - 1] = value;
+
+    // Increasing array size after insertion
+    n++;
+
+    return n;
+}
+
+
+// Function definition for deleting an element
+int delete(int n, int arr[n]) {
+display(n, arr); 
+
+    int pos;
+
+    printf("enter position where you want to delete element \n");
+    scanf("%d", &pos);
+
+    // Shifting elements towards left after deletion
+    for(int i = pos - 1; i < n - 1; i++) {
+        arr[i] = arr[i + 1];
+    }
+
+    // Decreasing array size after deletion
+    n--;
+
+    return n;
 }
