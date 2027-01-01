@@ -1,49 +1,35 @@
-#include <stdio.h>
+#include<stdio.h>
+int main() {
 
-int main()
-{
-    char str1[200], str2[100];
-    int i = 0, j = 0;
-
-    printf("Enter first string: ");
+    char str1[100];
+    char str2[100];
+    printf("enter first stirng :");
     fgets(str1, sizeof(str1), stdin);
 
-    printf("Enter second string: ");
+    printf("enter second string :");
     fgets(str2, sizeof(str2), stdin);
 
-    // Remove newline from first string
-    while (str1[i] != '\0')
-    {
-        if (str1[i] == '\n')
-        {
-            str1[i] = '\0';
-            break;
-        }
-        i++;
-    }
+    int i = 0; int j = 0;
+    char str3[200];
 
-    // Find the end of first string
-    i = 0;
-    while (str1[i] != '\0')
-    {
+    while(str1[i] != '\0' && str1[i] != '\n') {
+        str3[i] = str1[i];
         i++;
+        
     }
+    
+ str3[i] = ' ';
+i++;
 
-    // Add a space
-    str1[i] = ' ';
+while(str2[j] != '\0' && str2[j] != '\n') {
+    str3[i]= str2[j];
+    j++;
     i++;
+}
 
-    // Copy second string into first string
-    while (str2[j] != '\0' && str2[j] != '\n')
-    {
-        str1[i] = str2[j];
-        i++;
-        j++;
-    }
+str3[i] = '\0';
 
-    str1[i] = '\0';
-
-    printf("Concatenated string: %s\n", str1);
+printf("str3 = %s", str3);
 
     return 0;
-}
+} 
