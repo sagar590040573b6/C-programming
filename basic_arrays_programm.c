@@ -1,6 +1,6 @@
 
 #include<stdio.h>
-#include<stdio.h>
+#include<stdio.h>       
 
 // Function declarations
 void display(int n, int arr[n]);
