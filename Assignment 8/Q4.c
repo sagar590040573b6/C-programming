@@ -1,43 +1,34 @@
-#include <stdio.h>
-#include <ctype.h>
+#include<stdio.h>
+int main() {
 
-int main()
-{
-    char str[100];
-    int i, j, palindrome = 1;
+    char str1[50];
+    printf("enter a string :");
+    fgets(str1, sizeof(str1), stdin);
 
-    printf("Enter a string: ");
-    fgets(str, sizeof(str), stdin);
-
-    i = 0;
-    j = 0;
-
-    // Find the last character
-    while (str[j] != '\0')
-    {
-        if (str[j] == '\n')
-        {
-            str[j] = '\0';
+    // move to the end of the string 
+    int i = 0 , j = 0;
+    int palindrome = 1;
+    while(str1[i] != '\0') {
+        if(str1[i] == '\n')  {
+            str1[i] = '\0';
             break;
+        }
+        i++;
+    }
+
+    i--; // move the iteration to the first string element from the end ;
+
+    while(j < i) {
+        palindrome = 1;
+        if(str1[i] != str1[j]) {
+            palindrome = 0;
+break;
         }
         j++;
+        i--;
     }
 
-    j--;
-
-    // Compare characters from both ends
-    while (i < j)
-    {
-        if (tolower(str[i]) != tolower(str[j]))
-        {
-            palindrome = 0;
-            break;
-        }
-
-        i++;
-        j--;
-    }
-
+    
     if (palindrome == 1)
         printf("The string is a palindrome.\n");
     else
